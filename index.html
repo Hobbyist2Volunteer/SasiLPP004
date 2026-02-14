@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>แผนการจัดการเรียนรู้แบบเร่งรัด 15 นาที — ตรรกวิบัติ & ปริทรรศน์</title>
+  <style>
+    :root{
+      /* Beetle-wing (iridescent green) palette */
+      --bg0:#061a14;
+      --bg1:#063021;
+      --bg2:#0a4b34;
+      --bg3:#0e7a52;
+      --shine:#4dffb8;
+      --shine2:#14c9ff;
+      --card: rgba(6, 26, 20, .72);
+      --card2: rgba(7, 40, 28, .72);
+      --stroke: rgba(255,255,255,.10);
+      --text:#eafff5;
+      --muted:#c6ffea;
+      --accent:#ffe45c;      /* high-contrast yellow */
+      --accent2:#7bffce;     /* mint */
+      --shadow: 0 16px 40px rgba(0,0,0,.45);
+      --radius: 18px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Thai", "Noto Sans", Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 15% 10%, rgba(77,255,184,.18), transparent 60%),
+        radial-gradient(900px 500px at 85% 20%, rgba(20,201,255,.14), transparent 60%),
+        radial-gradient(900px 700px at 55% 85%, rgba(255,228,92,.10), transparent 60%),
+        linear-gradient(140deg, var(--bg0), var(--bg1) 35%, var(--bg2) 65%, var(--bg0));
+      min-height:100vh;
+      line-height:1.55;
+    }
+
+    /* subtle “iridescent” sheen */
+    body::before{
+      content:"";
+      position:fixed;
+      inset:-40%;
+      background:
+        conic-gradient(from 90deg at 50% 50%,
+          rgba(77,255,184,.12),
+          rgba(20,201,255,.10),
+          rgba(255,228,92,.08),
+          rgba(77,255,184,.12));
+      filter: blur(40px);
+      opacity:.55;
+      pointer-events:none;
+      transform: rotate(8deg);
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+    @keyframes drift{
+      from{ transform: rotate(5deg) translate(-2%, -1%); }
+      to{ transform: rotate(12deg) translate(2%, 1%); }
+    }
+
+    a{color:var(--accent2); text-decoration:none}
+    a:hover{ text-decoration:underline; }
+
+    .wrap{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 16px 56px;
+      position:relative;
+    }
+
+    header.hero{
+      border: 1px solid var(--stroke);
+      border-radius: calc(var(--radius) + 10px);
+      background: linear-gradient(135deg, rgba(6,26,20,.72), rgba(14,122,82,.22));
+      box-shadow: var(--shadow);
+      padding: 26px 22px;
+      overflow:hidden;
+      position:relative;
+    }
+    header.hero::after{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background:
+        linear-gradient(90deg, transparent 0%, rgba(77,255,184,.18) 30%, rgba(20,201,255,.14) 60%, transparent 100%);
+      transform: translateX(-35%);
+      opacity:.7;
+      pointer-events:none;
+      animation: sweep 6s ease-in-out infinite;
+    }
+    @keyframes sweep{
+      0%{ transform: translateX(-45%); }
+      50%{ transform: translateX(10%); }
+      100%{ transform: translateX(55%); }
+    }
+
+    .kicker{
+      font-weight: 800;
+      letter-spacing:.4px;
+      color: var(--accent);
+      font-size: 16px;
+      text-transform: uppercase;
+    }
+    h1{
+      margin: 8px 0 10px;
+      font-size: clamp(28px, 3.2vw, 44px);
+      line-height:1.12;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 2px 0 rgba(0,0,0,.35);
+    }
+    .subtitle{
+      margin:0;
+      font-size: clamp(16px, 1.5vw, 18px);
+      color: var(--muted);
+      max-width: 80ch;
+    }
+
+    .meta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top: 16px;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.06);
+      font-weight:700;
+      color: #eafff5;
+      font-size: 14px;
+      backdrop-filter: blur(8px);
+    }
+    .pill b{ color: var(--accent); }
+    .pill .dot{
+      width:10px; height:10px; border-radius:50%;
+      background: var(--accent2);
+      box-shadow: 0 0 0 3px rgba(123,255,206,.12);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 16px;
+      margin-top: 18px;
+    }
+    @media (max-width: 920px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, var(--card), rgba(6,26,20,.45));
+      box-shadow: var(--shadow);
+      padding: 18px 18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .card.alt{
+      background: linear-gradient(180deg, var(--card2), rgba(6,26,20,.40));
+    }
+    .card h2{
+      margin: 0 0 10px;
+      font-size: clamp(20px, 2.2vw, 28px);
+      font-weight: 900;
+      color: var(--accent);
+      text-shadow: 0 1px 0 rgba(0,0,0,.35);
+    }
+    .card h3{
+      margin: 14px 0 8px;
+      font-size: clamp(16px, 1.6vw, 20px);
+      font-weight: 900;
+      color: #ffffff;
+    }
+    .card p, .card li{
+      font-size: 16px;
+      color: #eafff5;
+    }
+    .muted{ color: var(--muted); }
+
+    .steps{
+      display:flex;
+      flex-direction:column;
+      gap: 12px;
+      margin: 12px 0 0;
+      padding: 0;
+      list-style:none;
+    }
+    .step{
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.06);
+      border-radius: 14px;
+      padding: 14px 14px;
+      position:relative;
+    }
+    .step .top{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:baseline;
+      justify-content:space-between;
+      margin-bottom:8px;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      font-weight: 950;
+      color: #ffffff;
+      font-size: 16px;
+    }
+    .badge .num{
+      width: 34px; height:34px;
+      border-radius: 10px;
+      display:grid; place-items:center;
+      background: linear-gradient(135deg, rgba(123,255,206,.18), rgba(20,201,255,.10));
+      border: 1px solid rgba(123,255,206,.25);
+      color: var(--accent);
+      text-shadow: 0 1px 0 rgba(0,0,0,.35);
+    }
+    .time{
+      font-weight:900;
+      color: var(--accent2);
+      background: rgba(0,0,0,.25);
+      border: 1px solid rgba(255,255,255,.12);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      white-space:nowrap;
+    }
+    .kv{
+      display:grid;
+      grid-template-columns: 140px 1fr;
+      gap: 8px 12px;
+      margin: 10px 0 0;
+    }
+    @media (max-width: 520px){
+      .kv{ grid-template-columns: 1fr; }
+    }
+    .kv div{
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px dashed rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+    }
+    .kv .k{
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    .callout{
+      border-left: 4px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255,228,92,.10);
+      border: 1px solid rgba(255,228,92,.18);
+      margin-top: 10px;
+    }
+
+    .twoCol{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    @media (max-width: 720px){
+      .twoCol{ grid-template-columns: 1fr; }
+    }
+    .mini{
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.06);
+    }
+    .mini h4{
+      margin: 0 0 6px;
+      color: var(--accent);
+      font-weight: 950;
+      font-size: 16px;
+    }
+
+    table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      margin-top: 8px;
+      overflow:hidden;
+      border-radius: 14px;
+      border: 1px solid var(--stroke);
+      background: rgba(0,0,0,.16);
+    }
+    th, td{
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      vertical-align:top;
+    }
+    th{
+      text-align:left;
+      font-weight: 950;
+      color: var(--accent);
+      background: rgba(255,255,255,.06);
+    }
+    tr:last-child td{ border-bottom:none; }
+
+    footer{
+      margin-top: 18px;
+      opacity:.95;
+      text-align:center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .small{ font-size: 13px; color: var(--muted); }
+
+    .btnRow{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top: 12px;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.22);
+      font-weight: 900;
+      color: #ffffff;
+      box-shadow: 0 10px 22px rgba(0,0,0,.25);
+    }
+    .btn:hover{ transform: translateY(-1px); }
+    .btn .ico{ font-size: 16px; }
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(255,228,92,.20), rgba(123,255,206,.12));
+      border-color: rgba(255,228,92,.30);
+      color: #ffffff;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="kicker">Lesson Plan • 15-Minute Rapid Teaching</div>
+      <h1>แผนการจัดการเรียนรู้แบบเร่งรัด (15 นาที)<br/>ตรรกวิบัติ (Logical Fallacies) &amp; ปริทรรศน์ (Paradox)</h1>
+      <p class="subtitle">
+        โครงสร้างนี้ออกแบบให้ “พูดนำเสนอได้จริง” ภายในเวลา 15 นาที โดยยึดขั้นตอนการสอน 5 ขั้น:
+        ประเมินก่อนสอน → นำเข้าสู่บทเรียน → กิจกรรมการสอน → สรุป → ประเมินหลังสอน
+      </p>
+      <div class="meta">
+        <span class="pill"><span class="dot"></span> <b>รายวิชา:</b> ตรรกศาสตร์เบื้องต้น</span>
+        <span class="pill"><span class="dot"></span> <b>เวลา:</b> 15 นาที</span>
+        <span class="pill"><span class="dot"></span> <b>กลุ่มเป้าหมาย:</b> ม.ปลาย / สามเณร / ผู้เรียนทั่วไป</span>
+      </div>
+      <div class="btnRow">
+        <a class="btn primary" href="https://youtu.be/gKFikrN0lv4" target="_blank" rel="noopener">
+          <span class="ico">🎬</span> วิดีโอนำเข้าสู่บทเรียน (YouTube)
+        </a>
+        <a class="btn" href="#steps">
+          <span class="ico">🧭</span> ไปที่ขั้นตอนการสอน
+        </a>
+        <a class="btn" href="#script">
+          <span class="ico">🗣️</span> Script สำหรับพูด
+        </a>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>🎯 จุดประสงค์การเรียนรู้ (Learning Objectives)</h2>
+        <ul>
+          <li><b>อธิบาย</b> ความหมายของ “ตรรกวิบัติ” และ “ปริทรรศน์” ได้</li>
+          <li><b>ระบุ</b> ประเภทตรรกวิบัติพื้นฐานได้</li>
+          <li><b>แยกแยะ</b> เหตุผลที่ผิด (Fallacy) ออกจากความย้อนแย้งที่ชวนคิด (Paradox) ได้</li>
+        </ul>
+        <div class="callout">
+          <b>เกณฑ์ผ่านแบบเร่งรัด (แนะนำ):</b> ตอบคำถามท้ายชั่วโมงได้อย่างน้อย <b>1 ข้อ</b> + ยกตัวอย่างตรรกวิบัติได้ <b>1 แบบ</b>
+        </div>
+
+        <h3>🧰 สื่อ/อุปกรณ์</h3>
+        <ul>
+          <li>คลิป YouTube: “พระมหินทเถระทดสอบเชาวน์ปัญญาพระเจ้าเทวานัมปิยติสสะ”</li>
+          <li>โทรศัพท์/คอมพิวเตอร์ + อินเทอร์เน็ต</li>
+          <li>สไลด์/กระดาน (ถ้ามี) เพื่อเขียนตัวอย่างสั้น ๆ</li>
+        </ul>
+      </section>
+
+      <aside class="card alt">
+        <h2>⏱️ แผนควบคุมเวลา 15 นาที</h2>
+        <div class="kv">
+          <div class="k">1 นาที</div><div>ประเมินก่อนสอน</div>
+          <div class="k">3 นาที</div><div>นำเข้าสู่บทเรียน (YouTube + คำถามชวนคิด)</div>
+          <div class="k">8 นาที</div><div>กิจกรรมการสอน (Fallacy + Paradox + Quick Check)</div>
+          <div class="k">2 นาที</div><div>สรุปบทเรียน</div>
+          <div class="k">1 นาที</div><div>ประเมินหลังสอน (Exit Question)</div>
+        </div>
+
+        <div class="twoCol">
+          <div class="mini">
+            <h4>✅ แนวสอนที่แนะนำ</h4>
+            <div class="small">ครูเป็น Facilitator: ยกตัวอย่าง → ถาม → ให้ผู้เรียนตอบสั้น ๆ</div>
+          </div>
+          <div class="mini">
+            <h4>⚠️ ข้อควรระวัง</h4>
+            <div class="small">คุมเวลา / คุมชั้นเรียน / ไม่ข้าม “ประเมินระหว่างสอน”</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="card" id="steps">
+      <h2>🧭 ขั้นตอนการสอน (5 ขั้น) — ใช้ได้จริงใน 15 นาที</h2>
+
+      <ul class="steps">
+        <li class="step">
+          <div class="top">
+            <div class="badge"><span class="num">1</span> การประเมินก่อนสอน (Pre-Assessment)</div>
+            <div class="time">1 นาที</div>
+          </div>
+          <p class="muted"><b>เป้าหมาย:</b> ตรวจพื้นฐาน/ความพร้อมผู้เรียน เพื่อวางแผนการสอนให้เหมาะสม</p>
+          <p><b>คำถามนำ (เลือก 1 ข้อ):</b></p>
+          <ul>
+            <li>“เคยเชื่อข่าว/ข้อความในโซเชียล แล้วมารู้ทีหลังว่าไม่จริงไหม?”</li>
+            <li>“เวลาเจอคนพูดเก่งมาก ๆ เราแน่ใจได้อย่างไรว่าเขามีเหตุผลจริง?”</li>
+          </ul>
+        </li>
+
+        <li class="step">
+          <div class="top">
+            <div class="badge"><span class="num">2</span> การนำเข้าสู่บทเรียน (Introduction)</div>
+            <div class="time">3 นาที</div>
+          </div>
+          <p class="muted"><b>วิธี:</b> ใช้สื่อ/เหตุการณ์/คำถาม กระตุ้นความอยากรู้</p>
+          <p><b>สื่อหลัก:</b> 🎬 <a href="https://youtu.be/gKFikrN0lv4" target="_blank" rel="noopener">YouTube: พระมหินทเถระทดสอบเชาวน์ปัญญาพระเจ้าเทวานัมปิยติสสะ</a></p>
+          <div class="callout">
+            <b>สคริปต์เปิด (พูดได้เลย):</b><br/>
+            “แม้ในอดีต การใช้เหตุผลถูกใช้เพื่อทดสอบปัญญา วันนี้เราจะฝึกแยกให้ได้ว่า
+            เหตุผลแบบไหน <b>ดูเหมือนถูกแต่ผิด</b> (ตรรกวิบัติ) และข้อความแบบไหน <b>ดูย้อนแย้งแต่ชวนคิดลึก</b> (ปริทรรศน์)”
+          </div>
+        </li>
+
+        <li class="step">
+          <div class="top">
+            <div class="badge"><span class="num">3</span> การประกอบกิจกรรมการสอน (Teaching Activities)</div>
+            <div class="time">8 นาที</div>
+          </div>
+
+          <h3>3.1 ตรรกวิบัติ (Logical Fallacies) — 3 นาที</h3>
+          <p><b>นิยาม:</b> เหตุผลที่ดูเหมือนถูกต้อง แต่แท้จริงไม่สมเหตุสมผล</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th style="width:26%;">ประเภท (ยกสั้น ๆ)</th>
+                <th>ตัวอย่าง (พูดประกอบได้ทันที)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>โจมตีบุคคล</b><br/><span class="small">(Ad Hominem)</span></td>
+                <td>“เขาเคยโกหกมาก่อน ดังนั้นสิ่งที่เขาพูดตอนนี้ต้องผิด”</td>
+              </tr>
+              <tr>
+                <td><b>อ้างคนส่วนใหญ่</b><br/><span class="small">(Bandwagon)</span></td>
+                <td>“ใคร ๆ ก็เชื่อแบบนี้ แปลว่าต้องจริง”</td>
+              </tr>
+              <tr>
+                <td><b>อ้างอารมณ์</b><br/><span class="small">(Appeal to Emotion)</span></td>
+                <td>“ถ้าไม่ทำตามนี้ สังคมพังแน่นอน!” (ปลุกกลัวแทนเหตุผล)</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>3.2 ปริทรรศน์ (Paradox) — 2 นาที</h3>
+          <p><b>นิยาม:</b> ข้อความ/สถานการณ์ที่ดูขัดแย้งในตัวเอง แต่ช่วยชี้ให้เห็นปัญหาของระบบความคิด</p>
+
+          <h3>3.3 ตัวอย่าง: ปริทรรศน์คุณปู่ (Grandfather Paradox) — 3 นาที</h3>
+          <div class="callout">
+            <b>เล่าแบบสั้น (พร้อมใช้):</b><br/>
+            “ถ้าคุณย้อนเวลากลับไปฆ่าปู่ก่อนพ่อเกิด แล้วคุณจะเกิดมาได้อย่างไร?
+            ถ้าคุณไม่เกิด คุณก็ย้อนเวลาไม่ได้ แต่ถ้าคุณย้อนเวลาได้ คุณก็ต้องเกิดแล้ว…นี่คือ ‘ความขัดแย้งทางเหตุผล’”
+          </div>
+
+          <h3>✅ ประเมินระหว่างสอน (Quick Check) — 30 วินาที</h3>
+          <p><b>ให้ผู้เรียนยกมือ:</b> “ประโยคนี้เป็นตรรกวิบัติไหม — ‘ใคร ๆ ก็ซื้อ แสดงว่าดี’?”</p>
+        </li>
+
+        <li class="step">
+          <div class="top">
+            <div class="badge"><span class="num">4</span> การสรุปบทเรียน (Summary)</div>
+            <div class="time">2 นาที</div>
+          </div>
+          <div class="callout">
+            <b>สคริปต์สรุป (พูดได้เลย):</b><br/>
+            “ตรรกวิบัติ คือเหตุผลที่ทำให้เราหลงเชื่อแบบผิด ๆ<br/>
+            ปริทรรศน์ คือความย้อนแย้งที่ช่วยให้เราคิดลึกขึ้น<br/>
+            ถ้าเราคิดเป็น เราจะไม่ตกเป็นเหยื่อของข่าวปลอมและคำชักจูงได้ง่าย”
+          </div>
+        </li>
+
+        <li class="step">
+          <div class="top">
+            <div class="badge"><span class="num">5</span> การประเมินหลังการสอน (Post-Assessment)</div>
+            <div class="time">1 นาที</div>
+          </div>
+          <p><b>Exit Question (ให้ตอบสั้น ๆ 1 ประโยค):</b></p>
+          <ul>
+            <li>“ยกตัวอย่างตรรกวิบัติ 1 แบบที่พบได้ในโซเชียลมีเดีย”</li>
+          </ul>
+          <p class="small">*ตัวเลือกเสริม: ถ้าตอบไม่ได้ ให้เลือกจาก 3 แบบ (โจมตีบุคคล / อ้างคนหมู่มาก / อ้างอารมณ์) แล้วแต่งประโยคเอง*</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card alt" id="script">
+      <h2>🗣️ Script พูดแบบย่อ (อ่านตามนี้ได้เลย)</h2>
+      <ol>
+        <li><b>(1 นาที) ประเมินก่อนสอน:</b> “เคยเชื่อข่าวแล้วมารู้ทีหลังว่าไม่จริงไหม?”</li>
+        <li><b>(3 นาที) นำเข้าสู่บทเรียน:</b> เปิดคลิป YouTube แล้วกล่าวว่า “แม้ในอดีตก็ใช้เหตุผลทดสอบปัญญา วันนี้เราจะฝึกแยกเหตุผลผิดกับความย้อนแย้งที่ชวนคิด”</li>
+        <li><b>(8 นาที) สอน:</b> อธิบายตรรกวิบัติ 3 แบบ + เปรียบเทียบกับปริทรรศน์ + เล่า “ปริทรรศน์คุณปู่” + ถาม Quick Check</li>
+        <li><b>(2 นาที) สรุป:</b> “ตรรกวิบัติทำให้เราหลงผิด ปริทรรศน์ทำให้คิดลึกขึ้น”</li>
+        <li><b>(1 นาที) ประเมินหลังสอน:</b> Exit Question: “ยกตัวอย่างตรรกวิบัติ 1 แบบในโซเชียล”</li>
+      </ol>
+      <div class="callout">
+        <b>ทิปคุมเวลา:</b> ถ้าเวลาเริ่มบีบ ให้ตัด “ตารางตัวอย่าง” เหลือ 2 แบบ และคง “ปริทรรศน์คุณปู่” ไว้ 1 เรื่องพอ
+      </div>
+    </section>
+
+    <footer>
+      โทนสี “เขียวปีกแมลงทับ” + ตัวอักษรหัวข้อใหญ่/คอนทราสต์สูง เพื่ออ่านง่ายและดูเด่นบน GitHub Pages<br/>
+      <span class="small">ไฟล์นี้เหมาะสำหรับตั้งชื่อ <b>index.html</b> แล้วอัปโหลดขึ้น GitHub Pages ได้ทันที</span>
+    </footer>
+  </div>
+</body>
+</html>
